@@ -96,7 +96,14 @@
     margin-top: 25px;
 }
 </style>
-
+<style>
+#popup { width: min(420px, calc(100% - 32px)); padding: 0; background: #1b1b1b; color: #fff; border: 1px solid #333; border-radius: 16px; }
+#popup::backdrop { background: rgba(0,0,0,.8); }
+#popup img { display: block; width: 100%; height: 240px; object-fit: contain; }
+#popup .body { padding: 20px; text-align: center; }
+#popup label { display: block; margin-bottom: 8px; padding: 12px; border: 1px solid #444; border-radius: 8px; text-align: left; cursor: pointer; }
+#popup button { width: 100%; margin-top: 8px; padding: 14px; border: 0; border-radius: 4px; background: #fff; color: #111; font-weight: bold; cursor: pointer; }
+</style>
 </head>
 <body>
   <header>
@@ -188,7 +195,7 @@
       </div>
       <div class="card">
         <div class="card-media"><img src="маша%20(1).jpg" alt="Маша"><div class="card-top"><span class="card-title">Маша</span></div></div>
-        <div class="card-bottom"><div class="price">до 1700 руб.</div><a href="#" class="btn-more">Подробнее</a></div>
+        <div class="card-bottom"><div class="price">до 1700 руб.</div><a href="#" class="btn-more details" data-name="Маша" data-img="маша%20(1).jpg" data-desc="шлюхаааааааа" data-options="Стандарт:1500-1700">Подробнее</a></div>
               </div>
                 <div class="card">
         <div class="card-media"><img src="Кaтя2.jpg" alt="Катя"><div class="card-top"><span class="card-title">Катя</span></div></div>
@@ -212,6 +219,34 @@
         © 2026 Все права защищены.
     </p>
 </footer>
-	
+	<dialog id="popup">
+  <img src="" alt="">
+  <div class="body">
+    <h2></h2>
+	  <p class="desc"></p>
+    <div class="options"></div>
+    <button class="close">Закрыть</button>
+  </div>
+</dialog>
+
+<script>
+const popup = document.getElementById('popup');
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.details');
+  if (!btn) return;
+  e.preventDefault();
+  popup.querySelector('h2').textContent = btn.dataset.name;
+	popup.querySelector('.desc').textContent = btn.dataset.desc || '';
+  popup.querySelector('img').src = btn.dataset.img;
+  popup.querySelector('.options').innerHTML = btn.dataset.options.split(',').map((option, i) => {
+    const [title, price] = option.split(':');
+    return `<label><input type="radio" name="option" ${i === 0 ? 'checked' : ''}> ${title} — ${price} руб.</label>`;
+  }).join('');
+  popup.showModal();
+});
+
+popup.querySelector('.close').addEventListener('click', () => popup.close());
+</script>
 </body>
 </html>

@@ -6,58 +6,67 @@
   <title>Каталог</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-    body { background: #f2f2f2; color: #333; }
-    header { background: #3b3b3b; color: #fff; }
-    .header-top { max-width: 1140px; margin: 0 auto; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; }
+    body { background: #111111; color: #f0f0f0; }
+
+    /* Шапка */
+    header { background: #1a1a1a; border-bottom: 1px solid #2c2c2c; }
+    .header-top { max-width: 1140px; margin: 0 auto; padding: 14px 15px; display: flex; justify-content: space-between; align-items: center; }
     .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .logo-icon { width: 32px; height: 32px; border: 2px solid #e74c3c; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #e74c3c; font-weight: bold; }
-    .logo-text { font-size: 16px; font-weight: 800; line-height: 1.1; color: #e74c3c; }
-    .logo-text span { display: block; color: #fff; font-size: 14px; }
-    .header-right { display: flex; align-items: center; gap: 18px; font-size: 13px; }
-    .header-right a { color: #e0e0e0; text-decoration: none; }
-    .lang-badge { background: #2c2c2c; padding: 4px 8px; border-radius: 3px; font-size: 12px; }
-    nav { background: #333; border-top: 1px solid #4a4a4a; }
-    .nav-wrap { max-width: 1140px; margin: 0 auto; padding: 0 15px; display: flex; justify-content: space-between; flex-wrap: wrap; }
-    .nav-left, .nav-right { display: flex; flex-wrap: wrap; }
-    nav a { color: #fff; text-decoration: none; font-size: 13px; padding: 10px 15px; border-right: 1px solid #444; }
-    nav a.home-btn { background: #e74c3c; padding: 10px 14px; }
-    nav a:hover:not(.home-btn) { background: #444; }
-    .container { max-width: 1140px; margin: 16px auto; padding: 0 15px; }
-    .search-row { display: flex; margin-bottom: 10px; }
-    .search-row input { flex: 1; padding: 10px 14px; border: 1px solid #d0d0d0; border-right: none; border-radius: 3px 0 0 3px; font-size: 13px; background: #fff; }
-    .search-row button { background: #4a4a4a; color: #fff; border: none; width: 42px; border-radius: 0 3px 3px 0; cursor: pointer; }
-    .filters-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 8px; }
+    .logo-icon { width: 32px; height: 32px; border: 2px solid #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: bold; }
+    .logo-text { font-size: 16px; font-weight: 800; line-height: 1.1; color: #ffffff; letter-spacing: 0.5px; }
+    .logo-text span { display: block; color: #999999; font-size: 13px; }
+    .header-right { display: flex; align-items: center; gap: 16px; font-size: 13px; }
+    .header-right a { color: #cccccc; text-decoration: none; }
+    .header-right a:hover { color: #ffffff; }
+    .lang-badge { background: #262626; color: #ffffff; padding: 4px 8px; border-radius: 3px; font-size: 12px; border: 1px solid #383838; }
+
+    /* Контейнер */
+    .container { max-width: 1140px; margin: 20px auto; padding: 0 15px; }
+
+    /* Поиск */
+    .search-row { display: flex; margin-bottom: 12px; }
+    .search-row input { flex: 1; padding: 10px 14px; border: 1px solid #333333; border-right: none; border-radius: 3px 0 0 3px; font-size: 13px; background: #1c1c1c; color: #ffffff; }
+    .search-row input::placeholder { color: #777777; }
+    .search-row button { background: #ffffff; color: #111111; border: none; width: 44px; border-radius: 0 3px 3px 0; cursor: pointer; font-weight: bold; }
+
+    /* Фильтры */
+    .filters-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 10px; }
     @media (max-width: 850px) { .filters-row { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 480px) { .filters-row { grid-template-columns: repeat(2, 1fr); } }
-    .filter-box { background: #fff; border: 1px solid #dcdcdc; padding: 8px 10px; border-radius: 3px; font-size: 12px; color: #555; text-align: center; cursor: pointer; }
-    .filter-wide { width: 100%; background: #fff; border: 1px solid #dcdcdc; padding: 8px; border-radius: 3px; font-size: 12px; color: #666; text-align: center; margin-bottom: 8px; }
-    .promo-banner { background: #fff; border: 1px solid #e0e0e0; border-radius: 3px; padding: 10px; text-align: center; font-size: 13px; margin-bottom: 8px; }
-    .promo-banner a { color: #2481cc; font-weight: 600; text-decoration: none; }
-    .catalog-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin: 18px 0 14px; }
-    .catalog-head h1 { font-size: 24px; font-weight: 500; color: #222; margin-bottom: 6px; }
-    .catalog-count { font-size: 13px; color: #555; font-weight: 600; }
-    .sort-controls { display: flex; align-items: center; gap: 10px; font-size: 13px; }
-    .sort-controls select { padding: 6px 12px; border: 1px solid #ccc; border-radius: 3px; background: #fff; }
+    .filter-box { background: #1c1c1c; border: 1px solid #303030; padding: 9px 10px; border-radius: 3px; font-size: 12px; color: #cccccc; text-align: center; cursor: pointer; }
+    .filter-box:hover { border-color: #666666; color: #ffffff; }
+    .filter-wide { width: 100%; background: #1c1c1c; border: 1px solid #303030; padding: 9px; border-radius: 3px; font-size: 12px; color: #aaaaaa; text-align: center; margin-bottom: 16px; cursor: pointer; }
+
+    /* Заголовок и сортировка */
+    .catalog-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin: 20px 0 16px; }
+    .catalog-head h1 { font-size: 24px; font-weight: 600; color: #ffffff; margin-bottom: 6px; }
+    .catalog-count { font-size: 13px; color: #888888; font-weight: 500; }
+    .sort-controls { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #cccccc; }
+    .sort-controls select { padding: 6px 12px; border: 1px solid #383838; border-radius: 3px; background: #1c1c1c; color: #ffffff; font-size: 13px; }
+
+    /* Сетка карточек */
     .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
-    .card { background: #fff; border: 1px solid #ddd; border-radius: 3px; overflow: hidden; }
-    .card-media { position: relative; height: 295px; background: #2c2c2c; }
+
+    .card { background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 3px; overflow: hidden; }
+    .card-media { position: relative; height: 295px; background: #242424; }
     .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-top { position: absolute; top: 0; left: 0; right: 0; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent); color: #fff; }
+    .card-top { position: absolute; top: 0; left: 0; right: 0; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent); color: #ffffff; }
     .card-title { font-size: 15px; font-weight: 600; }
-    .badge-vip { background: #f39c12; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 2px; }
+    .badge-vip { background: #ffffff; color: #111111; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 2px; }
     .card-badges { position: absolute; bottom: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; }
-    .b-green { background: #16a085; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 2px; }
-    .b-blue { background: #2980b9; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 2px; }
-    .card-specs { display: grid; grid-template-columns: repeat(3, 1fr); background: #5a5a5a; color: #fff; text-align: center; font-size: 11px; }
-    .spec { padding: 5px 4px; border-right: 1px solid #6e6e6e; }
+    .b-dark { background: rgba(0, 0, 0, 0.8); border: 1px solid #555555; color: #ffffff; font-size: 11px; padding: 2px 7px; border-radius: 2px; }
+
+    .card-specs { display: grid; grid-template-columns: repeat(3, 1fr); background: #242424; color: #ffffff; text-align: center; font-size: 11px; border-top: 1px solid #2e2e2e; border-bottom: 1px solid #2e2e2e; }
+    .spec { padding: 6px 4px; border-right: 1px solid #333333; }
     .spec:last-child { border-right: none; }
-    .spec span { display: block; color: #ccc; font-size: 10px; }
-    .card-bottom { padding: 10px; text-align: center; }
-    .price { color: #e67e22; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
-    .btn-more { display: block; width: 100%; background: #f39c12; color: #fff; text-decoration: none; padding: 8px; border-radius: 3px; font-size: 13px; font-weight: 600; }
-    .btn-more:hover { background: #e67e22; }
+    .spec span { display: block; color: #888888; font-size: 10px; margin-bottom: 2px; }
+
+    .card-bottom { padding: 12px 10px; text-align: center; }
+    .price { color: #ffffff; font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+    .btn-more { display: block; width: 100%; background: #ffffff; color: #111111; text-decoration: none; padding: 8px; border-radius: 3px; font-size: 13px; font-weight: 700; transition: background 0.2s; }
+    .btn-more:hover { background: #cccccc; }
   </style>
 </head>
 <body>
@@ -65,55 +74,35 @@
     <div class="header-top">
       <a href="#" class="logo">
         <div class="logo-icon">★</div>
-        <div class="logo-text">BRAND<span>NAME</span></div>
+        <div class="logo-text">CHEAP<span>PROSTITUTES</span></div>
       </a>
       <div class="header-right">
-        <a href="#">Добавить карточку</a>
         <a href="#">Войти в кабинет</a>
         <span class="lang-badge">РУС ▾</span>
       </div>
     </div>
-    <nav>
-      <div class="nav-wrap">
-        <div class="nav-left">
-          <a href="#" class="home-btn">⌂</a>
-          <a href="#">Новые</a>
-          <a href="#">Популярные</a>
-          <a href="#">Премиум</a>
-          <a href="#">Проверенные</a>
-          <a href="#">С видео</a>
-        </div>
-        <div class="nav-right">
-          <a href="#">Раздел 1</a>
-          <a href="#">Раздел 2</a>
-        </div>
-      </div>
-    </nav>
   </header>
 
   <main class="container">
     <div class="search-row">
       <input type="text" placeholder="Поиск по названию, категории или №">
-      <button>🔍</button>
+      <button type="button">🔍</button>
     </div>
 
     <div class="filters-row">
-      <div class="filter-box">📍 Локация</div>
-      <div class="filter-box">📏 Параметры</div>
-      <div class="filter-box">💳 Стоимость</div>
-      <div class="filter-box">🏷️ Категории</div>
-      <div class="filter-box">👤 Тип</div>
-      <div class="filter-box">💬 Отзывы</div>
+      <div class="filter-box">Локация</div>
+      <div class="filter-box">Параметры</div>
+      <div class="filter-box">Стоимость</div>
+      <div class="filter-box">Категории</div>
+      <div class="filter-box">Тип</div>
+      <div class="filter-box">Отзывы</div>
     </div>
 
-    <div class="filter-wide">⏳ Расширенный фильтр</div>
-
-    <div class="promo-banner">Доступ ко всем материалам через <a href="#">✈ Telegram-бот</a></div>
-    <div class="promo-banner">Новые публикации в нашем <a href="#">✈ Telegram-канале</a></div>
+    <div class="filter-wide">Расширенный фильтр</div>
 
     <div class="catalog-head">
       <div>
-        <h1>Название вашего каталога</h1>
+        <h1>Cамые дешевые проститутки</h1>
         <div class="catalog-count">Всего карточек: 4</div>
       </div>
       <div class="sort-controls">
@@ -121,18 +110,18 @@
         <select>
           <option>по умолчанию</option>
           <option>сначала новые</option>
-          <option>по цене</option>
+          <option>сначала дешевые</option>
         </select>
       </div>
     </div>
 
     <div class="grid">
-      <!-- Карточка 1 с вашим фото -->
+      <!-- Карточка 1 -->
       <div class="card">
         <div class="card-media">
           <img src="маша%20(1).jpg" alt="Маша">
           <div class="card-top"><span class="card-title">Маша</span><span class="badge-vip">★ VIP</span></div>
-          <div class="card-badges"><span class="b-green">С видео</span><span class="b-blue">Метка</span></div>
+          <div class="card-badges"><span class="b-dark">С видео</span><span class="b-dark">Метка</span></div>
         </div>
         <div class="card-specs">
           <div class="spec"><span>Параметр 1</span>Значение</div>
@@ -149,7 +138,7 @@
       <div class="card">
         <div class="card-media">
           <div class="card-top"><span class="card-title">Название 2</span><span class="badge-vip">★ VIP</span></div>
-          <div class="card-badges"><span class="b-green">С видео</span></div>
+          <div class="card-badges"><span class="b-dark">С видео</span></div>
         </div>
         <div class="card-specs">
           <div class="spec"><span>Параметр 1</span>Значение</div>
@@ -166,7 +155,7 @@
       <div class="card">
         <div class="card-media">
           <div class="card-top"><span class="card-title">Название 3</span><span class="badge-vip">★ VIP</span></div>
-          <div class="card-badges"><span class="b-green">С видео</span><span class="b-blue">Метка</span></div>
+          <div class="card-badges"><span class="b-dark">С видео</span><span class="b-dark">Метка</span></div>
         </div>
         <div class="card-specs">
           <div class="spec"><span>Параметр 1</span>Значение</div>
@@ -185,7 +174,7 @@
           <div class="card-top"><span class="card-title">Название 4</span><span class="badge-vip">★ VIP</span></div>
         </div>
         <div class="card-specs">
-                    <div class="spec"><span>Параметр 1</span>Значение</div>
+          <div class="spec"><span>Параметр 1</span>Значение</div>
           <div class="spec"><span>Параметр 2</span>Значение</div>
           <div class="spec"><span>Параметр 3</span>Значение</div>
         </div>
@@ -198,6 +187,3 @@
   </main>
 </body>
 </html>
-
-
-          

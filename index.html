@@ -27,7 +27,8 @@
     .search-row { display: flex; margin-bottom: 12px; }
     .search-row input { flex: 1; padding: 10px 14px; border: 1px solid #333333; border-right: none; border-radius: 3px 0 0 3px; font-size: 13px; background: #1c1c1c; color: #ffffff; }
     .search-row input::placeholder { color: #777777; }
-    .search-row button { background: #ffffff; color: #111111; border: none; width: 44px; border-radius: 0 3px 3px 0; cursor: pointer; font-weight: bold; }
+    .search-row button { background: #262626; color: #ffffff; border: 1px solid #333333; border-left: none; width: 44px; border-radius: 0 3px 3px 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .search-row button:hover { background: #333333; }
 
     /* Фильтры */
     .filters-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 10px; }
@@ -52,18 +53,10 @@
     .card { background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 3px; overflow: hidden; }
     .card-media { position: relative; height: 295px; background: #242424; }
     .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-top { position: absolute; top: 0; left: 0; right: 0; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent); color: #ffffff; }
+    .card-top { position: absolute; top: 0; left: 0; right: 0; padding: 10px; background: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent); color: #ffffff; }
     .card-title { font-size: 15px; font-weight: 600; }
-    .badge-vip { background: #ffffff; color: #111111; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 2px; }
-    .card-badges { position: absolute; bottom: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; }
-    .b-dark { background: rgba(0, 0, 0, 0.8); border: 1px solid #555555; color: #ffffff; font-size: 11px; padding: 2px 7px; border-radius: 2px; }
 
-    .card-specs { display: grid; grid-template-columns: repeat(3, 1fr); background: #242424; color: #ffffff; text-align: center; font-size: 11px; border-top: 1px solid #2e2e2e; border-bottom: 1px solid #2e2e2e; }
-    .spec { padding: 6px 4px; border-right: 1px solid #333333; }
-    .spec:last-child { border-right: none; }
-    .spec span { display: block; color: #888888; font-size: 10px; margin-bottom: 2px; }
-
-    .card-bottom { padding: 12px 10px; text-align: center; }
+    .card-bottom { padding: 12px 10px; text-align: center; border-top: 1px solid #2e2e2e; }
     .price { color: #ffffff; font-size: 15px; font-weight: 700; margin-bottom: 10px; }
     .btn-more { display: block; width: 100%; background: #ffffff; color: #111111; text-decoration: none; padding: 8px; border-radius: 3px; font-size: 13px; font-weight: 700; transition: background 0.2s; }
     .btn-more:hover { background: #cccccc; }
@@ -86,7 +79,12 @@
   <main class="container">
     <div class="search-row">
       <input type="text" placeholder="Поиск по названию, категории или №">
-      <button type="button">🔍</button>
+      <button type="button" aria-label="Поиск">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
     </div>
 
     <div class="filters-row">
@@ -102,48 +100,24 @@
 
     <div class="catalog-head">
       <div>
-        <h1>Cамые дешевые проститутки</h1>
-        <div class="catalog-count">Всего карточек: 4</div>
+        <h1>Самые дешевые проститутки</h1>
+        <div class="catalog-count">Всего карточек: 11</div>
       </div>
       <div class="sort-controls">
         <span>Сортировать</span>
         <select>
           <option>по умолчанию</option>
           <option>сначала новые</option>
-          <option>сначала дешевые</option>
+          <option>сначала дешевее</option>
         </select>
       </div>
     </div>
 
     <div class="grid">
-      <!-- Карточка 1 -->
       <div class="card">
         <div class="card-media">
-          <img src="маша%20(1).jpg" alt="Маша">
-          <div class="card-top"><span class="card-title">Маша</span><span class="badge-vip">★ VIP</span></div>
-          <div class="card-badges"><span class="b-dark">С видео</span><span class="b-dark">Метка</span></div>
-        </div>
-        <div class="card-specs">
-          <div class="spec"><span>Параметр 1</span>Значение</div>
-          <div class="spec"><span>Параметр 2</span>Значение</div>
-          <div class="spec"><span>Параметр 3</span>Значение</div>
-        </div>
-        <div class="card-bottom">
-          <div class="price">от 7000 руб.</div>
-          <a href="#" class="btn-more">Подробнее</a>
-        </div>
-      </div>
-
-      <!-- Карточка 2 -->
-      <div class="card">
-        <div class="card-media">
-          <div class="card-top"><span class="card-title">Название 2</span><span class="badge-vip">★ VIP</span></div>
-          <div class="card-badges"><span class="b-dark">С видео</span></div>
-        </div>
-        <div class="card-specs">
-          <div class="spec"><span>Параметр 1</span>Значение</div>
-          <div class="spec"><span>Параметр 2</span>Значение</div>
-          <div class="spec"><span>Параметр 3</span>Значение</div>
+          <img src="Аня(Эля).jpg" alt="Аня">
+          <div class="card-top"><span class="card-title">Аня</span></div>
         </div>
         <div class="card-bottom">
           <div class="price">от 5000 руб.</div>
@@ -151,35 +125,112 @@
         </div>
       </div>
 
-      <!-- Карточка 3 -->
       <div class="card">
         <div class="card-media">
-          <div class="card-top"><span class="card-title">Название 3</span><span class="badge-vip">★ VIP</span></div>
-          <div class="card-badges"><span class="b-dark">С видео</span><span class="b-dark">Метка</span></div>
-        </div>
-        <div class="card-specs">
-          <div class="spec"><span>Параметр 1</span>Значение</div>
-          <div class="spec"><span>Параметр 2</span>Значение</div>
-          <div class="spec"><span>Параметр 3</span>Значение</div>
+          <img src="Даша(Катя).jpg" alt="Даша">
+          <div class="card-top"><span class="card-title">Даша</span></div>
         </div>
         <div class="card-bottom">
-          <div class="price">Договорная</div>
+          <div class="price">от 5000 руб.</div>
           <a href="#" class="btn-more">Подробнее</a>
         </div>
       </div>
 
-      <!-- Карточка 4 -->
       <div class="card">
         <div class="card-media">
-          <div class="card-top"><span class="card-title">Название 4</span><span class="badge-vip">★ VIP</span></div>
-        </div>
-        <div class="card-specs">
-          <div class="spec"><span>Параметр 1</span>Значение</div>
-          <div class="spec"><span>Параметр 2</span>Значение</div>
-          <div class="spec"><span>Параметр 3</span>Значение</div>
+          <img src="Даша(Саша).jpg" alt="Даша">
+          <div class="card-top"><span class="card-title">Даша</span></div>
         </div>
         <div class="card-bottom">
-          <div class="price">от 8000 руб.</div>
+          <div class="price">от 5000 руб.</div>
+          <a href="#" class="btn-more">Подробнее</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <img src="Ева.jpg" alt="Ева">
+          <div class="card-top"><span class="card-title">Ева</span></div>
+        </div>
+        <div class="card-bottom">
+          <div class="price">от 5000 руб.</div>
+          <a href="#" class="btn-more">Подробнее</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <img src="Катя.jpg" alt="Катя">
+          <div class="card-top"><span class="card-title">Катя</span></div>
+        </div>
+        <div class="card-bottom">
+          <div class="price">от 5000 руб.</div>
+          <a href="#" class="btn-more">Подробнее</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <img src="Катя(Маша).jpg" alt="Катя">
+          <div class="card-top"><span class="card-title">Катя</span></div>
+        </div>
+        <div class="card-bottom">
+          <div class="price">от 5000 руб.</div>
+          <a href="#" class="btn-more">Подробнее</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <img src="Катя.jpg" alt="Катя">
+          <div class="card-top"><span class="card-title">Катя</span></div>
+        </div>
+        <div class="card-bottom">
+          <div class="price">от 5000 руб.</div>
+          <a href="#" class="btn-more">Подробнее</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <img src="Марьяна.jpg" alt="Марьяна">
+          <div class="card-top"><span class="card-title">Марьяна</span></div>
+        </div>
+        <div class="card-bottom">
+          <div class="price">от 5000 руб.</div>
+          <a href="#" class="btn-more">Подробнее</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <img src="Маша.jpg" alt="Маша">
+          <div class="card-top"><span class="card-title">Маша</span></div>
+        </div>
+        <div class="card-bottom">
+          <div class="price">от 5000 руб.</div>
+          <a href="#" class="btn-more">Подробнее</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <img src="Мишель.jpg" alt="Мишель">
+          <div class="card-top"><span class="card-title">Мишель</span></div>
+        </div>
+        <div class="card-bottom">
+          <div class="price">от 5000 руб.</div>
+          <a href="#" class="btn-more">Подробнее</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <img src="маша%20(1).jpg" alt="Маша">
+          <div class="card-top"><span class="card-title">Маша</span></div>
+        </div>
+        <div class="card-bottom">
+          <div class="price">от 7000 руб.</div>
           <a href="#" class="btn-more">Подробнее</a>
         </div>
       </div>

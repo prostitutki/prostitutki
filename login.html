@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .auth-box {
+      background-color: #1e1e1e;
+      border: 1px solid #2e2e2e;
+      border-radius: 8px;
+      padding: 30px 25px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    .back-link {
+      display: inline-block;
+      color: #aaaaaa;
+      text-decoration: none;
+      font-size: 13px;
+      margin-bottom: 20px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: #ffffff; }
+    h2 { font-size: 22px; margin-bottom: 20px; text-align: center; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; font-size: 13px; color: #cccccc; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      background-color: #121212;
+      border: 1px solid #333333;
+      border-radius: 4px;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus { border-color: #ffffff; }
+    .btn {
+      width: 100%;
+      padding: 11px;
+      background-color: #ffffff;
+      color: #111111;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background-color: #cccccc; }
+    .switch-mode {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #aaaaaa;
+    }
+    .switch-mode span {
+      color: #ffffff;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .profile-info { text-align: center; }
+    .profile-info p { color: #cccccc; font-size: 14px; margin-bottom: 20px; }
+    .btn-logout { background-color: #2e2e2e; color: #ffffff; }
+    .btn-logout:hover { background-color: #3e3e3e; }
+    .hidden { display: none; }
+    .error { color: #ff5c5c; font-size: 13px; text-align: center; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+  <div class="auth-box">
+    <a href="index.html" class="back-link">← Вернуться в каталог</a>
+
+    <!-- Блок входа / регистрации -->
+    <div id="auth-form">
+      <h2 id="form-title">Вход в кабинет</h2>
+      <div id="error-msg" class="error hidden"></div>
+
+      <div class="form-group">
+        <label for="username">Имя или логин</label>
+        <input type="text" id="username" placeholder="Введите ваш логин">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" placeholder="Введите пароль">
+      </div>
+
+      <button class="btn" id="submit-btn">Войти</button>
+
+      <div class="switch-mode">
+        <p id="toggle-text">Нет аккаунта? <span id="toggle-btn">Зарегистрироваться</span></p>
+      </div>
+    </div>
+
+    <!-- Блок профиля (показывается после входа) -->
+    <div id="profile-view" class="profile-info hidden">
+      <h2>Добро пожаловать, <span id="user-display"></span>!</h2>
+      <p>Вы успешно вошли в личный кабинет каталога.</p>
+      <button class="btn btn-logout" id="logout-btn">Выйти из аккаунта</button>
+    </div>
+  </div>
+
+  <script>
+    let isRegister = false;
+
+    const formTitle = document.getElementById('form-title');
+    const submitBtn = document.getElementById('submit-btn');
+    const toggleText = document.getElementById('toggle-text');
+    const errorMsg = document.getElementById('error-msg');
+    const authForm = document.getElementById('auth-form');
+    const profileView = document.getElementById('profile-view');
+    const userDisplay = document.getElementById('user-display');
+
+    // Проверка, вошел ли пользователь ранее
+    const savedUser = localStorage.getItem('currentUser');
+    if (savedUser) {
+      showProfile(savedUser);
+    }
+
+    // Переключение между Входом и Регистрацией
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'toggle-btn') {
+        isRegister = !isRegister;
+        errorMsg.classList.add('hidden');
+        if (isRegister) {
+          formTitle.textContent = 'Регистрация';
+          submitBtn.textContent = 'Создать аккаунт';
+          toggleText.innerHTML = 'Уже есть аккаунт? <span id="toggle-btn">Войти</span>';
+        } else {
+          formTitle.textContent = 'Вход в кабинет';
+          submitBtn.textContent = 'Войти';
+          toggleText.innerHTML = 'Нет аккаунта? <span id="toggle-btn">Зарегистрироваться</span>';
+        }
+      }
+    });
+
+    // Обработка нажатия на кнопку Войти / Создать аккаунт
+    submitBtn.addEventListener('click', () => {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (!username || !password) {
+        showError('Заполните все поля');
+        return;
+      }
+
+      if (isRegister) {
+        localStorage.setItem('user_' + username, password);
+        localStorage.setItem('currentUser', username);
+        showProfile(username);
+      } else {
+        const storedPass = localStorage.getItem('user_' + username);
+        if (storedPass && storedPass === password) {
+          localStorage.setItem('currentUser', username);
+          showProfile(username);
+        } else {
+          showError('Неверный логин или пароль (или нужно зарегистрироваться)');
+        }
+      }
+    });
+
+    // Выход из аккаунта
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      localStorage.removeItem('currentUser');
+      profileView.classList.add('hidden');
+      authForm.classList.remove('hidden');
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+    });
+
+    function showProfile(name) {
+      authForm.classList.add('hidden');
+      profileView.classList.remove('hidden');
+      userDisplay.textContent = name;
+    }
+
+    function showError(text) {
+      errorMsg.textContent = text;
+      errorMsg.classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>

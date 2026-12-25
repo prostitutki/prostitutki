@@ -399,21 +399,49 @@ const savedLang = localStorage.getItem('siteLang');
 if (savedLang) {
   setLanguage(savedLang);
 }
-  const catalogSearch = document.querySelector('.search-row input');
+    const catalogSearch = document.querySelector('.search-row input');
   const cards = document.querySelectorAll('.card');
+
+  // Создаем блок для надписи «Ничего не найдено»
+  const noResults = document.createElement('div');
+  noResults.id = 'no-results';
+  noResults.style.cssText = 'display: none; text-align: center; color: #888888; font-size: 16px; padding: 40px 20px; width: 100%; grid-column: 1 / -1;';
+  
+  const noResultsTexts = {
+    ru: 'Ничего не найдено',
+    en: 'Nothing found',
+    it: 'Nessun risultato'
+  };
+
+  // Вставляем надпись сразу после сетки с карточками
+  if (cards.length > 0) {
+    cards[0].parentElement.insertAdjacentElement('afterend', noResults);
+  }
 
   catalogSearch.addEventListener('input', () => {
     const query = catalogSearch.value.toLowerCase().trim();
+    let visibleCount = 0;
 
     cards.forEach(card => {
       const title = card.querySelector('.card-title').textContent.toLowerCase();
       if (title.includes(query)) {
         card.style.display = '';
+        visibleCount++;
       } else {
         card.style.display = 'none';
       }
     });
+
+    // Показываем или скрываем надпись в зависимости от количества найденных карточек
+    if (visibleCount === 0) {
+      const currentLang = localStorage.getItem('siteLang') || 'ru';
+      noResults.textContent = noResultsTexts[currentLang] || noResultsTexts.ru;
+      noResults.style.display = 'block';
+    } else {
+      noResults.style.display = 'none';
+    }
   });
+
 
 </script>
 </body>

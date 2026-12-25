@@ -279,6 +279,12 @@ document.addEventListener('click', e => {
 });
 
 popup.querySelector('.close').addEventListener('click', () => popup.close());
+	popup.addEventListener('click', (e) => {
+  if (e.target === popup) {
+    popup.close();
+  }
+});
+
 </script>
 </body>
 </html>

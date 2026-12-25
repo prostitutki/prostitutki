@@ -160,6 +160,54 @@
   #popup {
     margin: auto;
   }
+		  /* Плавная анимация карточек в каталоге */
+  .card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  }
+  .card-media {
+    overflow: hidden;
+  }
+  .card-media img {
+    transition: transform 0.35s ease;
+  }
+  .card:hover .card-media img {
+    transform: scale(1.04);
+  }
+
+  /* Плавное открытие модального окна и размытия */
+  #popup {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+  }
+  #popup[open] {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  @starting-style {
+    #popup[open] {
+      opacity: 0;
+      transform: scale(0.95) translateY(10px);
+    }
+  }
+
+  #popup::backdrop {
+    opacity: 0;
+    transition: opacity 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+  }
+  #popup[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    #popup[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
 </style>
 
 </head>

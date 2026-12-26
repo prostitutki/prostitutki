@@ -43,6 +43,51 @@
     background-color: #d982b5;
     padding: 12px 28px;
   }
+/* Выпадающая панель с двумя кнопками */
+.search-panel {
+  display: none;
+  justify-content: center;
+  gap: 10px;
+  background-color: #1c1c1e;
+  padding: 12px;
+  border-radius: 50px;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 8px;
+  border: 1px solid #2c2c2e;
+}
+
+.search-panel.open {
+  display: flex;
+}
+
+/* Кнопки внутри панели */
+.filter-option {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 50px;
+  border: 1px solid #333;
+  background-color: #111;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* Подсветка выбранного фильтра */
+.filter-option.selected {
+  background-color: #d982b5;
+  border-color: #d982b5;
+  font-weight: 500;
+}
+
+/* Поворот стрелочки */
+.btn-pink svg:last-child {
+  transition: transform 0.25s ease;
+}
+.btn-pink.active svg:last-child {
+  transform: rotate(180deg);
+}
 
     header { background: #1a1a1a; border-bottom: 1px solid #2c2c2c; }
     .header-top { max-width: 1140px; margin: 0 auto; padding: 14px 15px; display: flex; justify-content: space-between; align-items: center; }
@@ -292,13 +337,19 @@
     </a>
   </div>
   
-  <div class="bottom-row">
-    <button class="btn btn-pink">
+    <div class="bottom-row">
+    <button type="button" class="btn btn-pink" id="filterToggleBtn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff5b6b"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
       Параметры поиска
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
     </button>
   </div>
+
+  <div class="search-panel" id="searchPanel">
+    <button type="button" class="filter-option selected" data-filter="all">Эскортницы</button>
+    <button type="button" class="filter-option" data-filter="beautiful">Конченые шлюхи</button>
+  </div>
+
 </div>
 
 
@@ -540,5 +591,23 @@ if (savedLang) {
 
 
 </script>
+	<script>
+  const filterBtn = document.getElementById('filterToggleBtn');
+  const searchPanel = document.getElementById('searchPanel');
+  const filterOptions = document.querySelectorAll('.filter-option');
+
+  filterBtn.addEventListener('click', () => {
+    searchPanel.classList.toggle('open');
+    filterBtn.classList.toggle('active');
+  });
+
+  filterOptions.forEach(option => {
+    option.addEventListener('click', () => {
+      filterOptions.forEach(btn => btn.classList.remove('selected'));
+      option.classList.add('selected');
+    });
+  });
+</script>
+
 </body>
 </html>

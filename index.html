@@ -21,7 +21,7 @@
     display: flex;
     gap: 10px;
     width: 100%;
-    max-width: 400px;
+    max-width: 520px;
   }
   .btn {
     display: inline-flex;
@@ -62,7 +62,7 @@
   padding: 12px;
   border-radius: 50px;
   width: 100%;
-  max-width: 400px;
+  max-width: 520px;
   margin-top: 8px;
   border: 1px solid #2c2c2e;
 }
@@ -113,11 +113,46 @@
 
     .container { max-width: 1140px; margin: 20px auto; padding: 0 15px; }
 
-    .search-row { display: flex; margin-bottom: 12px; }
-    .search-row input { flex: 1; padding: 10px 14px; border: 1px solid #333333; border-right: none; border-radius: 3px 0 0 3px; font-size: 13px; background: #1c1c1c; color: #ffffff; }
-    .search-row input::placeholder { color: #777777; }
-    .search-row button { background: #262626; color: #ffffff; border: 1px solid #333333; border-left: none; width: 44px; border-radius: 0 3px 3px 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .search-row button:hover { background: #333333; }
+    .search-row {
+  display: flex;
+  max-width: 520px;        /* Делаем компактной по ширине кнопок */
+  margin: 0 auto 12px;     /* Ставим строго по центру */
+  border-radius: 50px;     /* Полностью овальная форма */
+  border: 1px solid #333333;
+  background: #1c1c1c;
+  overflow: hidden;        /* Обрезает острые углы у внутренних элементов */
+  transition: border-color 0.2s;
+}
+.search-row:focus-within {
+  border-color: #666666;   /* Мягкая подсветка рамки при вводе текста */
+}
+.search-row input {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  color: #ffffff;
+  outline: none;
+}
+.search-row input::placeholder {
+  color: #777777;
+}
+.search-row button {
+  background: transparent;
+  color: #aaaaaa;
+  border: none;
+  width: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+.search-row button:hover {
+  color: #ffffff;
+}
+
 
     .filters-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 10px; }
     @media (max-width: 850px) { .filters-row { grid-template-columns: repeat(3, 1fr); } }

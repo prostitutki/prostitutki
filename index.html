@@ -496,7 +496,8 @@
         <div class="card-media"><img src="маша%20(1).jpg" alt="Маша"><div class="card-top"><span class="card-title">Маша</span></div></div>
         <div class="card-bottom"><div class="price">до 1700 руб.</div><a href="#" class="btn-more details" data-name="Маша" data-img="маша%20(1).jpg" data-desc="по номеру:+79032064404" data-options="Рим:1500-1700">Подробнее</a></div>
               </div>
-                <div class="card">
+                <div class="card" data-category="beautiful">
+
         <div class="card-media"><img src="Кaтя2.jpg" alt="Катя"><div class="card-top"><span class="card-title">Катя</span></div></div>
         <div class="card-bottom"><div class="price">до 2500 руб.</div><a href="#" class="btn-more details" data-name="Катя" data-img="Кaтя2.jpg" data-desc="по номеру:+375291116208&#10;катюшааа&#10;аы" data-options="Рим:2000-2500">Подробнее</a></div>
       </div>
@@ -681,18 +682,38 @@ if (savedLang) {
   const searchPanel = document.getElementById('searchPanel');
   const filterOptions = document.querySelectorAll('.filter-option');
 
+  // Открытие и закрытие панели
   filterBtn.addEventListener('click', () => {
     searchPanel.classList.toggle('open');
     filterBtn.classList.toggle('active');
   });
 
+  // Фильтрация карточек
   filterOptions.forEach(option => {
     option.addEventListener('click', () => {
+      // Переключаем подсветку активной кнопки
       filterOptions.forEach(btn => btn.classList.remove('selected'));
       option.classList.add('selected');
+
+      const selectedFilter = option.getAttribute('data-filter');
+      const allCards = document.querySelectorAll('.card');
+
+      allCards.forEach(card => {
+        if (selectedFilter === 'all') {
+          card.style.display = ''; // Показываем всех кукол
+        } else if (selectedFilter === 'beautiful') {
+          // Показываем только карточки с меткой beautiful
+          if (card.getAttribute('data-category') === 'beautiful') {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        }
+      });
     });
   });
 </script>
+
 
 </body>
 </html>
